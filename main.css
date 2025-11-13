@@ -1,0 +1,191 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    margin: 20px auto;
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 15px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+hr {
+    border: 1px solid #EEE;
+}
+
+.game-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    text-align: center;
+    gap: 10px;
+}
+
+.game-info .game-name,
+.game-info .category {
+    flex: 1;
+}
+
+.game-info .category span {
+    text-transform: capitalize;
+    color: #E91E63;
+    font-weight: bold;
+}
+
+.hangman-draw {
+    flex: 1 1 350px;
+    background-color: #F8F8F8;
+    padding: 20px;
+    height: 324px; /* لا نغير الرسم */
+    position: relative;
+    border-radius: 10px;
+}
+
+.letters {
+    flex: 1 1 350px;
+    padding: 15px;
+    text-align: center;
+}
+
+.letters.finished {
+    pointer-events: none;
+}
+
+.letters .letter-box {
+    width: 55px;
+    height: 55px;
+    display: inline-block;
+    background-color: #009688;
+    color: #FFF;
+    font-size: 22px;
+    margin: 5px;
+    line-height: 55px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.letters .letter-box:hover {
+    background-color: #00796b;
+}
+
+.letters .letter-box.clicked {
+    background-color: #222;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.letters-guess {
+    margin: 10px auto;
+    background-color: #F8F8F8;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: 104px;
+    border-radius: 10px;
+}
+
+.letters-guess span {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+    margin: 5px;
+    text-align: center;
+    line-height: 50px;
+    text-transform: uppercase;
+    font-weight: bold;
+    background-color: #FDFDFD;
+    border-bottom: 3px solid #222;
+    transition: .3s;
+}
+
+.letters-guess span.with-space {
+    background: none;
+    border-bottom: none;
+    position: relative;
+}
+
+.letters-guess span.with-space:before {
+    content: '';
+    width: 20px;
+    height: 4px;
+    background-color: #222;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.popup {
+    position: fixed;
+    background-color: #009688;
+    padding: 60px 20px;
+    width: 90%;
+    max-width: 500px;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 28px;
+    border-radius: 10px;
+    border: 1px solid #CCC;
+    color: #FFF;
+}
+
+/* ----------- Responsive ----------- */
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .letters .letter-box,
+    .letters-guess span {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+        line-height: 45px;
+    }
+
+    .hangman-draw {
+        height: 280px;
+    }
+
+    .popup {
+        font-size: 24px;
+        padding: 40px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .letters .letter-box,
+    .letters-guess span {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        line-height: 38px;
+    }
+
+    .game-info {
+        flex-direction: column;
+    }
+
+    .popup {
+        font-size: 20px;
+    }
+}
